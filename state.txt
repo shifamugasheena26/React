@@ -1,0 +1,35 @@
+import { useState } from "react"
+import Header from "./components/Header"
+
+const App = () => {
+  // let name = "shifa";
+  // console.log(name);
+
+  //useState use pannatha ui and console la change agum
+  const [name ,setName] = useState("shifa");
+  console.log(name);
+  console.log(setName);//it return a function
+
+
+  return (
+  
+      <div>
+      <Header text = "welcome To" bgColor = "blue" textColor = "red" />
+       <Header text = "React" bgColor = "purple" textColor = "pink"/>
+       {name}
+       {/* onclick={()=>{}} */}
+
+       {/* <button onClick={() =>{
+        name = "Raja";
+        console.log(name);
+       }}>change name</button> 
+       console la change agum ui la agathu*/}
+       
+
+       <button onClick = {()=>{setName ("raj")}}>change Name</button>
+    </div>
+    
+  )
+}
+
+export default App

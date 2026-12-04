@@ -1,13 +1,31 @@
-import Header from "./components/Header"
+import React, { useState } from 'react'
+import FeedbackList from './components/FeedbackList'
+import FeedbackItems from './components/FeedbackItems'
 
 const App = () => {
-  return (
   
-      <div>
-      <Header text = "welcome To" bgColor = "blue" textColor = "red" />
-       <Header text = "React" bgColor = "purple" textColor = "pink"/>
+  const [feedback , setFeedback] = useState([
+    {
+      id:1,
+      text:"This is a sample text 1"
+    },
+    {
+      id:2,
+      text:"This is a sample text 2"
+    },
+    {
+      id:3,
+      text:"This is a sample text 3"
+    },
+  ])
+  
+  const deletefeedback = (id) => {
+    console.log(id);
+  }
+  return (
+    <div>
+   <FeedbackList feedback={feedback} handledelete = {deletefeedback}/>
     </div>
-    
   )
 }
 
