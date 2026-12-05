@@ -1,6 +1,9 @@
 import React, { useState } from 'react'
 import FeedbackList from './components/FeedbackList'
-import FeedbackItems from './components/FeedbackItems'
+import Cardcomponent from './components/shared/Cardcomponent'
+import Header from './components/Header'
+import FeedbackStats from './components/FeedbackStats'
+import Feebackform from './components/Feebackform'
 
 const App = () => {
   
@@ -20,11 +23,28 @@ const App = () => {
   ])
   
   const deletefeedback = (id) => {
-    console.log(id);
+
+    if(window.confirm("Are you sure")){
+      setFeedback(feedback.filter(item => item.id !== id))
+    }
   }
+
+  
+
+
   return (
-    <div>
+    <div className='container'>
+      <Header text="Review App" bgColor="blue" textColor="white" />
+      <Feebackform/>
+      <FeedbackStats feedback={feedback}/>
    <FeedbackList feedback={feedback} handledelete = {deletefeedback}/>
+   
+{/* <div className ="card">Helo</div> */}
+   {/* <Cardcomponent>
+    <h3>hello</h3>
+   </Cardcomponent> */}
+   
+   
     </div>
   )
 }
