@@ -22,11 +22,19 @@ const App = () => {
     },
   ])
   
+  const addFeedback = (newFeedback) => {
+    //ui la show aganu
+    setFeedback([newFeedback,...feedback])
+    //Why we use spread operator direct ah state ah change panna mudiyathu
+    // feedback.push(newFeedback); console la agum ui la agathu
+    console.log(newFeedback); //console la show aagum 
+  }
   const deletefeedback = (id) => {
 
     if(window.confirm("Are you sure")){
       setFeedback(feedback.filter(item => item.id !== id))
     }
+  
   }
 
   
@@ -35,7 +43,7 @@ const App = () => {
   return (
     <div className='container'>
       <Header text="Review App" bgColor="blue" textColor="white" />
-      <Feebackform/>
+      <Feebackform handleAdd ={addFeedback}/>
       <FeedbackStats feedback={feedback}/>
    <FeedbackList feedback={feedback} handledelete = {deletefeedback}/>
    

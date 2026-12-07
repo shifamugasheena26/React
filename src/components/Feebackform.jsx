@@ -1,8 +1,8 @@
 import React, { use, useState } from 'react'
 import Cardcomponent from './shared/Cardcomponent'
 import Button from './shared/Button'
-
-const Feebackform = () => {
+import { v4 as uuidv4 } from 'uuid';
+const Feebackform = ({handleAdd}) => {
 
    //state add
    const[text , setText] = useState("");
@@ -25,14 +25,36 @@ const Feebackform = () => {
         setMessage();
         setBtnDisabled(false)
       }
+setText(trimmedText);
+      
+   }
+   const handleSubmit = (e) => {
+    e.preventDefault();
+    // console.log(text);
+
+    const newFeedback = {
+      id:uuidv4(),
+      // text:text
+      text //same as above text:text key value
+    }
+    handleAdd(newFeedback);
+
+    //once type pani submit kudutha clear (reset) aganu
+    setText("");
+    setBtnDisabled(true)
+
+    // handleAdd(text);
+    // console.log(uuidv4());
+    //namma kudukura submit string ku oru id varum atha obj ah return panna 
+    // the above step newFeedback
    }
   return (
     <Cardcomponent>
         <h3> Add Your Review</h3>
 
-        <form>
+        <form onSubmit={handleSubmit}>
             <div className='input-group'>
-                <input type = "text" placeholder='Enter your ideas' onChange={handleTextChange}      ></input>
+                <input type = "text" placeholder='Enter your ideas' onChange={handleTextChange}   value = {text} ></input>
                 {/* <button className='btn btn-primary'>send</button>
                  */}
                  <Button version="primary" type="submit" isDisabled={btnDisabled}>

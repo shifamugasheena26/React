@@ -5,7 +5,7 @@ import Cardcomponent from './shared/Cardcomponent';
 
 
 const FeedbackItems = ({item ,handledelete}) => {
-console.log(item)
+// console.log(item)
   return (
     // <div className = 'card'>
     //     <div className='card-wrapper'>
