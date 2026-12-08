@@ -8,18 +8,18 @@ import Feebackform from './components/Feebackform'
 const App = () => {
   
   const [feedback , setFeedback] = useState([
-    {
-      id:1,
-      text:"This is a sample text 1"
-    },
-    {
-      id:2,
-      text:"This is a sample text 2"
-    },
-    {
-      id:3,
-      text:"This is a sample text 3"
-    },
+    // {
+    //   id:1,
+    //   text:"This is a sample text 1"
+    // },
+    // {
+    //   id:2,
+    //   text:"This is a sample text 2"
+    // },
+    // {
+    //   id:3,
+    //   text:"This is a sample text 3"
+    // },
   ])
   
   const addFeedback = (newFeedback) => {
