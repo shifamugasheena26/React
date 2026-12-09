@@ -1,9 +1,14 @@
-import React, { use, useState } from 'react'
+import React, { useState } from 'react'
 import Cardcomponent from './shared/Cardcomponent'
 import Button from './shared/Button'
 import { v4 as uuidv4 } from 'uuid';
-const Feebackform = ({handleAdd}) => {
+import FeedbackContext from '../context/FeedbackContext';
+import { useContext } from 'react';
 
+// const Feebackform = ({handleAdd}) => {
+  
+const Feebackform = () => {
+  const {addFeedback} = useContext(FeedbackContext);
    //state add
    const[text , setText] = useState("");
    const[btnDisabled, setBtnDisabled] = useState(true);
@@ -22,7 +27,7 @@ const Feebackform = ({handleAdd}) => {
         setBtnDisabled(true);
       }
       else{
-        setMessage();
+        setMessage("");
         setBtnDisabled(false)
       }
 setText(trimmedText);
@@ -37,8 +42,8 @@ setText(trimmedText);
       // text:text
       text //same as above text:text key value
     }
-    handleAdd(newFeedback);
-
+    // handleAdd(newFeedback);
+    addFeedback(newFeedback);
     //once type pani submit kudutha clear (reset) aganu
     setText("");
     setBtnDisabled(true)

@@ -1,11 +1,14 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { FaEdit } from "react-icons/fa";
 import { FaTrash } from "react-icons/fa";
 import Cardcomponent from './shared/Cardcomponent';
 
-
-const FeedbackItems = ({item ,handledelete}) => {
+import FeedbackContext from '../context/FeedbackContext';
+// const FeedbackItems = ({item ,handledelete}) => {
+  const FeedbackItems = ({item}) => {
 // console.log(item)
+
+const {deleteFeedback}= useContext(FeedbackContext)
   return (
     // <div className = 'card'>
     //     <div className='card-wrapper'>
@@ -21,7 +24,7 @@ const FeedbackItems = ({item ,handledelete}) => {
          <h4>{item.text}</h4>
          <div>
             <div className='edit'><FaEdit color="Green" onClick={()=> alert("Edit")}/></div>
-            <div className='delete'><FaTrash color="red" onClick={()=> handledelete(item.id)}/></div>
+            <div className='delete'><FaTrash color="red" onClick={()=> deleteFeedback(item.id)}/></div>
         </div>
         </div>
     </Cardcomponent>

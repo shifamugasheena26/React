@@ -15,11 +15,21 @@ const Header = ({text ,bgColor, textColor}) => {
     const addstyle = {
     backgroundColor : bgColor,
     color : textColor,
+   
    }
   return (
    <header style = {addstyle}>
-     <div>
-      <h1>{text}</h1>
+     <div className='container'>
+      
+      <div style={{
+        display:"flex",
+        justifyContent:"space-between",
+        alignItem:"center"
+      }}>
+        <h1>{text}</h1>
+        <button style={{padding:"0px 10px"}}>Dark</button>
+      </div>
+   
     </div>
    </header>
   )
