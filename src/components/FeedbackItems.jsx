@@ -25,7 +25,7 @@ const {deleteFeedback}= useContext(FeedbackContext)
          <div>
             <div className='edit'><FaEdit color="Green" onClick={()=> alert("Edit")}/></div>
             <div className='delete'><FaTrash color="red" onClick={()=> deleteFeedback(item.id)}/></div>
-        </div>
+        </div> 
         </div>
     </Cardcomponent>
   )
